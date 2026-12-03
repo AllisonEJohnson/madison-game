@@ -1,0 +1,88 @@
+@font-face {
+	font-family: 'Fredoka';
+	src: url({{font:fredoka}}) format('woff2');
+	font-weight: 500 700;
+	font-display: block;
+}
+
+@font-face {
+	font-family: 'Nunito';
+	src: url({{font:nunito}}) format('woff2');
+	font-weight: 600 900;
+	font-display: block;
+}
+
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#loading {
+	position: fixed;
+	inset: 0;
+	z-index: 10;
+	overflow: hidden;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+	transition: opacity 0.8s ease;
+}
+
+#loading.is-leaving {
+	opacity: 0;
+	pointer-events: none;
+}
+
+#loading img {
+	-webkit-user-drag: none;
+	pointer-events: none;
+}
+
+.hp-title {
+	display: block;
+	overflow: visible;
+}
+
+.hp-title text {
+	font-family: 'Fredoka', system-ui, sans-serif;
+	font-weight: 600;
+	font-size: 120px;
+	text-anchor: middle;
+	stroke-linejoin: round;
+	paint-order: stroke fill;
+}
+
+.hp-error {
+	display: none;
+}
+
+#loading.has-error .hp-error {
+	display: flex;
+}
+
+.hp-error button {
+	font: inherit;
+	cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#loading *, #loading *::before, #loading *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}
