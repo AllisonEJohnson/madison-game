@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<meta name="theme-color" content="#58b4ff">
+		<title>$GODOT_PROJECT_NAME</title>
+		<style>
+/*{{BASECSS}}*/
+
+/* Hometown Pals loading screen: a dog trots along a path to your home while
+   the game loads; the path is the progress bar. Built into web/shell.html by
+   web/loading/build.py (see "Loading screen" in docs/ARCHITECTURE.md). */
+
+body {
+	background: #58b4ff;
+}
+
+.hp-a {
+	--ink: #3b3552;
+	--p: 0;
+	background: linear-gradient(#58b4ff 0%, #8fd0ff 42%, #d6f0ff 70%, #e9f8ff 100%);
+}
+
+.hp-a .sun {
+	position: absolute;
+	top: 7vh;
+	right: 8vw;
+	width: 15vmin;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: radial-gradient(circle at 40% 38%, #fff8cc 0%, #ffe066 45%, #ffc93a 100%);
+	box-shadow: 0 0 0 2.4vmin rgba(255, 236, 140, 0.35), 0 0 0 5vmin rgba(255, 236, 140, 0.16);
+}
+
+.hp-a .cloud {
+	position: absolute;
+	left: 0;
+	width: var(--w);
+	top: var(--y);
+	animation: hp-a-drift var(--t) linear infinite;
+	animation-delay: var(--d);
+	will-change: transform;
+}
+
+@keyframes hp-a-drift {
+	from { transform: translateX(105vw); }
+	to { transform: translateX(calc(-1 * var(--w) - 5vw)); }
+}
+
+.hp-a .hills {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 56vh;
+}
+
+.hp-a .hills svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.hp-a .prop {
+	position: absolute;
+	transform: translate(-50%, 14%);
+	width: var(--s);
+	filter: drop-shadow(0 0.5vmin 0 rgba(40, 90, 40, 0.18));
+}
+
+.hp-a .head {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 6vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1vh;
+	padding: 0 4vw;
+}
+
+@media (max-aspect-ratio: 3/4) {
+	.hp-a .head {
+		top: 16vh;
+	}
+}
+
+.hp-a .hp-title {
+	width: min(84vw, 112vmin, 1100px);
+	height: auto;
+}
+
+.hp-a .status {
+	margin: 0;
+	color: #fff;
+	font-weight: 600;
+	font-size: clamp(16px, 4.4vmin, 30px);
+	letter-spacing: 0.01em;
+	text-shadow:
+		0.09em 0 0 var(--ink), -0.09em 0 0 var(--ink), 0 0.09em 0 var(--ink), 0 -0.09em 0 var(--ink),
+		0.065em 0.065em 0 var(--ink), -0.065em 0.065em 0 var(--ink), 0.065em -0.065em 0 var(--ink), -0.065em -0.065em 0 var(--ink),
+		0 0.2em 0 rgba(26, 13, 51, 0.3);
+}
+
+/* The path is the progress bar. */
+.hp-a .trail {
+	position: absolute;
+	left: 8vw;
+	right: 17vw;
+	bottom: max(5vh, 14px);
+	height: max(5vmin, 18px);
+}
+
+.hp-a .track {
+	position: absolute;
+	inset: 0;
+	border-radius: 999px;
+	background: #f5dca8;
+	box-shadow: inset 0 -0.7vmin 0 #e5bd77, 0 0.6vmin 0 rgba(40, 90, 40, 0.25);
+	overflow: hidden;
+}
+
+.hp-a .walked {
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: calc(var(--p) * 100%);
+	background-color: #fbeac4;
+	background-image: url({{img:paw_prints}});
+	background-size: auto 62%;
+	background-position: 0 40%;
+	background-repeat: space no-repeat;
+	box-shadow: inset 0 -0.7vmin 0 #ecca8c;
+}
+
+.hp-a .walked::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: rgba(251, 234, 196, 0.55);
+}
+
+.hp-a .walker {
+	position: absolute;
+	left: calc(var(--p) * 100%);
+	bottom: 18%;
+	width: max(14vmin, 50px);
+	transform: translateX(-62%);
+}
+
+.hp-a .walker img {
+	display: block;
+	width: 100%;
+	transform-origin: 50% 90%;
+	animation: hp-a-trot 0.34s ease-in-out infinite alternate;
+}
+
+@keyframes hp-a-trot {
+	from { transform: scaleX(-1) translateY(0) rotate(-3deg); }
+	to { transform: scaleX(-1) translateY(-9%) rotate(3deg); }
+}
+
+.hp-a .bubble {
+	position: absolute;
+	left: 58%;
+	bottom: 92%;
+	transform: translateX(-50%);
+	padding: 0.1em 0.55em 0.14em;
+	border-radius: 999px;
+	background: #fff;
+	color: var(--ink);
+	font-weight: 700;
+	font-size: clamp(13px, 3.4vmin, 22px);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	box-shadow: 0 0.18em 0 rgba(59, 53, 82, 0.2);
+}
+
+.hp-a .bubble::after {
+	content: '';
+	position: absolute;
+	left: 50%;
+	top: 100%;
+	margin-left: -0.3em;
+	border: 0.3em solid transparent;
+	border-top-color: #fff;
+}
+
+.hp-a .home {
+	position: absolute;
+	left: 100%;
+	bottom: -20%;
+	width: max(20vmin, 72px);
+	transform: translateX(-22%);
+	filter: drop-shadow(0 0.6vmin 0 rgba(40, 90, 40, 0.22));
+}
+
+.hp-a .heart {
+	position: absolute;
+	left: 100%;
+	bottom: calc(100% + max(15vmin, 54px));
+	width: max(8vmin, 30px);
+	transform: translateX(26%) scale(0);
+	opacity: 0;
+}
+
+.hp-a.is-done .heart {
+	animation: hp-a-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
+}
+
+.hp-a.is-done .walker img {
+	animation-play-state: paused;
+}
+
+@keyframes hp-a-pop {
+	to { transform: translateX(26%) scale(1); opacity: 1; }
+}
+
+/* The still picture Godot shows while the engine starts (web/boot_splash.png). */
+.hp-a.is-splash .status,
+.hp-a.is-splash .bubble,
+.hp-a.is-splash .heart {
+	visibility: hidden;
+}
+
+.hp-a.is-splash .walker img {
+	animation: none;
+	transform: scaleX(-1);
+}
+
+.hp-a .hp-error {
+	position: absolute;
+	left: 50%;
+	bottom: max(5vh, 14px);
+	transform: translateX(-50%);
+	width: min(88vw, 520px);
+	box-sizing: border-box;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.6em;
+	padding: 1em 1.4em 1.2em;
+	border-radius: 22px;
+	background: #fffaf2;
+	color: var(--ink);
+	text-align: center;
+	box-shadow: 0 6px 0 #e3d8c6, 0 14px 30px rgba(30, 20, 70, 0.25);
+}
+
+.hp-a .hp-error strong {
+	font-size: clamp(17px, 4.2vmin, 26px);
+	font-weight: 600;
+}
+
+.hp-a .hp-error p {
+	margin: 0;
+	font-family: 'Nunito', system-ui, sans-serif;
+	font-weight: 700;
+	font-size: clamp(13px, 3vmin, 17px);
+	color: #7d7694;
+}
+
+.hp-a .hp-error button {
+	margin-top: 0.3em;
+	padding: 0.4em 1.6em 0.5em;
+	border: 0;
+	border-radius: 16px;
+	background: #35c26b;
+	color: #fff;
+	font-weight: 600;
+	font-size: clamp(16px, 3.8vmin, 22px);
+	box-shadow: 0 5px 0 #23a052;
+}
+
+.hp-a.has-error .trail,
+.hp-a.has-error .status {
+	display: none;
+}
+		</style>
+		$GODOT_HEAD_INCLUDE
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Hometown Pals needs JavaScript turned on to play.
+		</noscript>
+
+		<div id="loading" class="hp-a">
+			<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+				<symbol id="hp-cloud" viewBox="0 0 220 104">
+					<g fill="#dcefff">
+						<circle cx="60" cy="68" r="34"/><circle cx="108" cy="52" r="42"/><circle cx="158" cy="66" r="32"/>
+						<rect x="36" y="66" width="150" height="36" rx="18"/>
+					</g>
+					<g fill="#fff">
+						<circle cx="60" cy="62" r="34"/><circle cx="108" cy="46" r="42"/><circle cx="158" cy="60" r="32"/>
+						<rect x="36" y="58" width="150" height="36" rx="18"/>
+					</g>
+				</symbol>
+			</svg>
+
+			<div class="sun"></div>
+			<svg class="cloud" style="--w:26vmin;--y:9vh;--t:95s;--d:-20s" viewBox="0 0 220 104" aria-hidden="true"><use href="#hp-cloud"/></svg>
+			<svg class="cloud" style="--w:18vmin;--y:24vh;--t:120s;--d:-75s" viewBox="0 0 220 104" aria-hidden="true"><use href="#hp-cloud"/></svg>
+			<svg class="cloud" style="--w:32vmin;--y:3vh;--t:140s;--d:-100s" viewBox="0 0 220 104" aria-hidden="true"><use href="#hp-cloud"/></svg>
+			<svg class="cloud" style="--w:20vmin;--y:30vh;--t:105s;--d:-50s" viewBox="0 0 220 104" aria-hidden="true"><use href="#hp-cloud"/></svg>
+
+			<div class="hills" aria-hidden="true">
+				<svg viewBox="0 0 1600 600" preserveAspectRatio="none">
+					<path fill="#b6e79c" d="M0,230 C180,150 360,150 520,200 C680,250 820,170 1000,150 C1180,130 1380,190 1600,170 L1600,600 L0,600 Z"/>
+					<path fill="#87d773" d="M0,330 C160,260 320,250 480,290 C640,330 820,330 1000,280 C1180,230 1400,250 1600,300 L1600,600 L0,600 Z"/>
+					<path fill="#56c566" d="M0,440 C260,380 560,390 820,420 C1080,450 1340,410 1600,380 L1600,600 L0,600 Z"/>
+				</svg>
+				<img class="prop" style="left:12%;bottom:62%;--s:9vmin" src="{{img:deciduous_tree}}" alt="">
+				<img class="prop" style="left:62.5%;bottom:74%;--s:8vmin" src="{{img:deciduous_tree}}" alt="">
+				<img class="prop" style="left:66%;bottom:73%;--s:6vmin" src="{{img:deciduous_tree}}" alt="">
+				<img class="prop" style="left:30%;bottom:49%;--s:11vmin" src="{{img:house}}" alt="">
+				<img class="prop" style="left:51%;bottom:48%;--s:9vmin" src="{{img:house}}" alt="">
+				<img class="prop" style="left:72%;bottom:52%;--s:10vmin" src="{{img:house}}" alt="">
+				<img class="prop" style="left:4%;bottom:26%;--s:8vmin" src="{{img:sunflower}}" alt="">
+				<img class="prop" style="left:97%;bottom:28%;--s:7vmin" src="{{img:sunflower}}" alt="">
+			</div>
+
+			<div class="head">
+				<svg class="hp-title" viewBox="0 0 900 150" role="img" aria-label="Hometown Pals">
+					<text x="450" y="118" fill="rgba(26,13,51,0.3)" stroke="rgba(26,13,51,0.3)" stroke-width="30" transform="translate(0 9)">Hometown Pals</text>
+					<text x="450" y="118" fill="#fff" stroke="#3b3552" stroke-width="30">Hometown Pals</text>
+				</svg>
+				<p class="status" id="hp-status" aria-live="polite">Loading your neighborhood…</p>
+			</div>
+
+			<div class="trail" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+				<div class="track"><div class="walked"></div></div>
+				<img class="home" src="{{img:house_with_garden}}" alt="">
+				<img class="heart" src="{{img:red_heart}}" alt="">
+				<div class="walker">
+					<span class="bubble" id="hp-pct">0%</span>
+					<img src="{{img:dog}}" alt="">
+				</div>
+			</div>
+
+			<div class="hp-error" role="alert">
+				<strong id="hp-error-title"></strong>
+				<p id="hp-error-detail"></p>
+				<button type="button" onclick="location.reload()">Try again</button>
+			</div>
+		</div>
+
+		<script>
+window.LoadingUI = (function () {
+	const root = document.getElementById('loading');
+	const bar = root.querySelector('.trail');
+	const pct = document.getElementById('hp-pct');
+	const status = document.getElementById('hp-status');
+	const words = {
+		download: 'Loading your neighborhood…',
+		starting: 'Almost there!',
+		done: 'Welcome home!',
+	};
+	return {
+		progress: function (f) {
+			const n = Math.floor(f * 100);
+			root.style.setProperty('--p', f.toFixed(4));
+			pct.textContent = n + '%';
+			bar.setAttribute('aria-valuenow', n);
+		},
+		phase: function (name) {
+			status.textContent = words[name];
+			root.classList.toggle('is-done', name === 'done');
+		},
+		error: function (title, detail) {
+			document.getElementById('hp-error-title').textContent = title;
+			document.getElementById('hp-error-detail').textContent = detail;
+			root.classList.add('has-error');
+		},
+	};
+}());
+		</script>
+		<script src="$GODOT_URL"></script>
+		<script>
+const GODOT_CONFIG = $GODOT_CONFIG;
+const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+/*{{GLUE}}*/
+		</script>
+	</body>
+</html>

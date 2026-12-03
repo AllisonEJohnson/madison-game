@@ -147,6 +147,15 @@ godot --headless --export-release "Web" build/web/index.html
 python3 -m http.server -d build/web 8000   # then open http://localhost:8000
 ```
 
+The browser version's loading screen (a dog walking home while the game downloads) is `web/shell.html`,
+built from the files in `web/loading/`. After changing them, rebuild it, then redraw Godot's boot splash
+from it (that step needs [Playwright](https://playwright.dev)):
+
+```sh
+python3 web/loading/build.py   # also writes build/loading-preview.html to try it in a browser
+node web/loading/splash.js     # web/boot_splash.png
+```
+
 ```sh
 # Headless check of prices, buying, acorns, Star Chase and the shop (exit code = failures)
 godot --headless --path . -- --host --economy-test

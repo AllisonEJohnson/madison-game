@@ -91,6 +91,16 @@ func _ready() -> void:
 	_show_message(Net.menu_message)
 	Net.menu_message = ""
 	_handle_command_line.call_deferred()
+	if OS.has_feature("web"):
+		_tell_loading_screen.call_deferred()
+
+
+## In the browser, the page's loading screen (web/shell.html) covers the game
+## until this says the title screen has been drawn, then fades away.
+func _tell_loading_screen() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	JavaScriptBridge.eval("window.hometownPalsReady && window.hometownPalsReady()")
 
 
 func _handle_command_line() -> void:
