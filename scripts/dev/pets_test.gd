@@ -153,7 +153,7 @@ func _admin() -> void:
 
 func _lands() -> void:
 	var wilds := _world.find_children("WildPets", "WildPets", true, false)
-	_check("every land has wild pets", wilds.size() == 3)
+	_check("every land has wild pets (%d)" % wilds.size(), wilds.size() == 4)
 	for wild: WildPets in wilds:
 		var kinds := PetBuilder.wild_in(wild.land)
 		var pets := wild.pets()

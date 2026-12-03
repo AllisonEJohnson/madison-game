@@ -29,9 +29,10 @@ const ROPE := Color("dcc39a")
 ## The climbing roots: each one is ROOT_ARC degrees long and rises ROOT_RISE
 ## from end to end, with a GAP_ARC gap and a step up to the next one. The
 ## step up plus the rise is at most MAX_STEP, well under the jump height
-## (about 1.18 m), and the gap is under a meter, so it's an easy hop.
+## (about 1.18 m), and the gap is about a meter, so it's an easy hop
+## (`--jungle-test` plays every one).
 const ROOT_ARC := 55.0
-const GAP_ARC := 15.0
+const GAP_ARC := 12.0
 const ROOT_RISE := 0.35
 const MAX_STEP := 0.95
 ## A climbing root's center sits ROOT_OUT out from the trunk's surface; it is
@@ -68,8 +69,8 @@ var steps: Array[Dictionary] = []
 ## The spot on the deck where the climb arrives.
 var landing := Vector3.ZERO
 
-var _base := 2.1
-var _top := 1.2
+var _base := 2.8
+var _top := 1.8
 var _rng := RandomNumberGenerator.new()
 var _bark := SurfaceTool.new()
 var _wood := SurfaceTool.new()
@@ -79,8 +80,8 @@ var _body: StaticBody3D
 func setup(cfg: Dictionary) -> GiantTree:
 	config = cfg
 	height = cfg.get("height", 24.0)
-	_base = cfg.get("base", 2.1)
-	_top = cfg.get("top", 1.2)
+	_base = cfg.get("base", 2.8)
+	_top = cfg.get("top", 1.8)
 	deck_y = cfg.get("deck", 7.2)
 	_rng.seed = cfg.get("seed", 1)
 	name = cfg.get("name", "GiantTree")

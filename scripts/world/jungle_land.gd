@@ -49,7 +49,7 @@ const TREES := [
 		"hut": ["building/hut_001", 45.0, 3.0], "hut_turn": PI * 0.5, "jump": 320.0, "seed": 32,
 		"crowns": [["vegetation/big_fabulous_tree_009", 21.0], ["vegetation/fabulous_tree_034", 17.0],
 			["vegetation/fabulous_tree_034", 16.0]]},
-	{"name": "LookoutTree", "at": Vector3(0, 0, -17), "height": 25.0, "base": 2.3, "deck": 9.0,
+	{"name": "LookoutTree", "at": Vector3(0, 0, -17), "height": 25.0, "base": 3.0, "deck": 9.0,
 		"lookout": [15.0, 150.0], "hut": ["building/house_015", 290.0, 3.2], "hut_turn": PI, "seed": 33,
 		"crowns": [["vegetation/fabulous_tree_034", 24.0], ["vegetation/fabulous_tree_045", 19.0],
 			["vegetation/fabulous_tree_034", 18.0], ["vegetation/big_fabulous_tree_009", 18.0]]},
