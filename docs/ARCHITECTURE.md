@@ -75,6 +75,10 @@ scripts/
   util/art.gd                 Loads licensed models from itHappy/, or returns null when they're missing
   dev/                        Smoke test, screenshot helpers (look_tour.gd for lighting work), and prune_art.gd
                               for the web build
+web/                 Not imported by Godot (.gdignore)
+  shell.html         The browser version's page and loading screen, built from loading/ (see "Loading screen")
+  boot_splash.png    Godot's boot splash, the same picture as the loading screen
+  loading/           The loading screen's design, scripts and fonts, and build.py / splash.js to rebuild it
 ```
 
 ## Data model
@@ -456,6 +460,29 @@ browsers can't open UDP sockets. `Net.online_available` is false there: the menu
 `Net.start()` runs the world on an `OfflineMultiplayerPeer`, which acts as a server with no peers, so the
 same spawn and RPC code runs solo. Online play in the browser would need `WebSocketMultiplayerPeer` or
 `WebRTCMultiplayerPeer` plus a hosted server, which fits the dedicated-server roadmap item below.
+
+### Loading screen
+
+The web export uses its own page, `web/shell.html` (export preset `html/custom_html_shell`), instead of
+Godot's: the sunny hills of town, with a dog walking a dirt path to its house as the progress bar. It's
+built from `web/loading/` by `build.py`, which puts the fonts (Latin-only cuts of Fredoka and Nunito, whose
+licenses are in `assets/ui/fonts`), the Fluent icons from `assets/ui/icons` and the scripts inside the
+page, so the export needs no extra files.
+`build.py` also writes `build/loading-preview.html`, the same page with a pretend engine, for trying
+design changes in a browser (`?freeze=0.5` holds the bar, `?phase=starting`, `?phase=error` or
+`?phase=browser` shows those steps, `?secs=3` sets the pretend download's length).
+
+`web/loading/glue.js` starts the engine the way Godot's own page does. The download fills the path to 90%,
+then the bar edges toward 99% while the engine starts. The page stays up until the title screen calls
+`window.hometownPalsReady()` (`main_menu.gd`, two frames after it's built; after 12 seconds the page goes
+anyway), then the dog reaches home, a heart pops up and the page fades out. Godot starts the game in one
+long step that holds up the page's scripts, so anything that should keep moving then (the dog's trot, the
+clouds) is a CSS animation of `transform`, which browsers keep playing. If a download still fails after
+Godot's retries, or the browser can't run the game, the page says so with a Try again button.
+
+Godot's boot splash (`web/boot_splash.png`, stretch mode Cover) is the same picture, drawn from the page
+by `splash.js`. It shows while the game starts from the editor or a desktop build; on the web the page
+covers it.
 
 ## Kid safety
 
