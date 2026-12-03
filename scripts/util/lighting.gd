@@ -24,7 +24,7 @@ const COMPAT_SUN_SCALE := 0.25
 const SKY_TEXTURE := "Fantasy/textures/Skybox_8.png"
 ## Each land's own sky and light. Starfall Glade has a lilac sky that turns
 ## pink at the horizon, warmer light and more glow, so magic lamps and
-## crystals shine.
+## crystals shine. Canopy Cove's sky is tinted green and misty.
 const LANDS := {
 	"town": {
 		"sky_top": Color("3f8ee0"), "sky_horizon": Color("cfe6f5"), "ground": Color("7a9e66"),
@@ -35,6 +35,12 @@ const LANDS := {
 		"sky_top": Color("6a5cf0"), "sky_horizon": Color("f7cfe9"), "ground": Color("4c4a78"),
 		"sky_tint": Color("a77cf2"), "sky_tint_amount": 0.35,
 		"sun": Color("ffe8ee"), "ambient": Color("d9cbff"), "glow": 0.45, "fog": Color("efd5f1"),
+	},
+	# Canopy Cove: a warm, misty green under a bright sky.
+	"jungle": {
+		"sky_top": Color("3fa0c8"), "sky_horizon": Color("d8f0d0"), "ground": Color("3c6a3a"),
+		"sky_tint": Color("4fc28a"), "sky_tint_amount": 0.22,
+		"sun": Color("fff0c8"), "ambient": Color("cfe8c0"), "glow": 0.35, "fog": Color("cfe6c4"),
 	},
 }
 ## Indoors (the character preview, homes): no fog, a little more fill light.

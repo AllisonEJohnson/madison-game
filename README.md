@@ -53,7 +53,7 @@ decorating, tap your home to place the piece you picked (with the wastebasket on
 show a "turn your phone sideways" card instead).
 
 Walk into the glowing portal west of the plaza to visit **Starfall Glade** (it opens at level 2), and through
-its portal to come back. Tap the star on your player card to see your level and what's next.
+its portal to come back. The green portal east of the plaza, behind the shop, leads to **Canopy Cove** (level 8). Tap the star on your player card to see your level and what's next.
 
 **Admin tools** (for the game's makers): on a tablet or phone, open **Help** and tap **Admin tools** for
 every command below as buttons, with numbers picked by - and + instead of typing. With a keyboard, press
@@ -83,12 +83,13 @@ currency or XP away. It changes this device's save only.
   and more). Characters idle, walk, run and jump. Every color has kid-friendly swatches plus a full color
   picker, and "Surprise me" randomizes everything. Without the licensed art, the creator falls back to a
   simpler shape avatar with its own options.
-- **Pets**: cats and kittens, dogs and birds (19 animated coats) are everyone's from the start. 13 more
+- **Pets**: cats and kittens, dogs and birds (19 animated coats) are everyone's from the start. 18 more
   kinds live in the wild: a raccoon, fox and fawn in town; a bear cub, panda cub, koala, tiger cub and the
   rare glimmer cub and honey bear in Starfall Glade; a penguin chick, polar bear cub, lion cub and a rare
-  pegasus in the Sky Garden. Walk up to one, say hi, give it a name and make friends (40 XP), and it
+  pegasus in the Sky Garden; a monkey, elephant calf, little gorilla, little croc and the rare Sunspot
+  hippo in Canopy Cove. Walk up to one, say hi, give it a name and make friends (40 XP), and it
   waits at home until you bring it along from **My pets**. Most wild kinds can also be had at once for
-  Stardust; the three rare ones can only be found. Pets follow you, walk and run, wander when you stand
+  Stardust; the four rare ones can only be found. Pets follow you, walk and run, wander when you stand
   still, react when fed or played with, and each keeps its own fullness and happiness.
 - **Homes**: each player gets a big plot in town with a ready-built home, starting with the free Sprout
   Cottage. Town only shows homes from outside: walk into the front door to go inside, to a space of its
@@ -102,6 +103,10 @@ currency or XP away. It changes this device's save only.
   added fits more. While decorating, rooms you could add show on your plot as outlines.
 - **Starfall Glade**: a fantasy land through a portal in town, with a crystal plaza, a mushroom village,
   a lily pond, a castle, floating islands and wandering fantasy animals.
+- **Canopy Cove**: a jungle through a portal in town that opens at level 8. In Treetop Village, thick roots
+  wind up giant trees like stairs with gaps: walk along one and jump to the next to reach the tree houses,
+  cross rope bridges between them, and climb higher to a lookout. There's also a lagoon under a waterfall,
+  old ruins with pillars to hop up, and golden acorns more often up in the trees.
 - **Earning**: Acorns float around town and Starfall Glade for anyone who walks into them (now and then a
   golden one is worth five times as much), and **Star Chase** by the glade's portal is a 45-second game of
   catching falling stars for Acorns.
@@ -112,7 +117,7 @@ currency or XP away. It changes this device's save only.
 - **Levels**: XP for picking up acorns, Star Chase, pet care, making friends with wild pets, decorating,
   exploring and coming back each day fills the bar on your player card. Each level pays Acorns, and many
   open something: Starfall Glade (and its wild pets) at level 2, the **Sky Garden** (a floating flower
-  island above the glade) at level 5, new kinds of things in the shop, or a gift like the Bunny costume. A Star Boost (Stardust) doubles XP for 30 minutes.
+  island above the glade) at level 5, **Canopy Cove** at level 8, new kinds of things in the shop, or a gift like the Bunny costume. A Star Boost (Stardust) doubles XP for 30 minutes.
 - **Wallet**: Acorns (earned) and Stardust (premium) balances and membership, shown on the player card.
   Stardust can't be bought yet; the admin console grants it for testing.
 - **Online play**: up to 8 players in one neighborhood using Godot's high-level multiplayer (ENet).
@@ -164,6 +169,9 @@ godot --headless --path . -- --host --homes-test
 # Headless check of pets: wild pets in every land, making friends, buying, switching, old saves
 godot --headless --path . -- --host --pets-test
 
+# Headless check that Canopy Cove's roots, rope bridges and pillars can really be climbed
+godot --headless --path . -- --host --jungle-test
+
 # Two-process multiplayer smoke test (prints what each peer sees)
 godot --headless --path . -- --host --smoke-test &
 godot --headless --path . -- --join=127.0.0.1 --smoke-test
@@ -171,7 +179,7 @@ godot --headless --path . -- --join=127.0.0.1 --smoke-test
 # Screenshots of the menu, or of your home in build mode
 godot --path . -- --screenshot=/tmp/menu.png
 godot --path . -- --host --shot-build --screenshot=/tmp/home.png
-# ...or of any spot: x/z/camera turn in degrees/tilt/distance (Starfall Glade starts at x 600)
+# ...or of any spot: x/z/camera turn in degrees/tilt/distance (Starfall Glade starts at x 600, Canopy Cove at 1200)
 godot --path . -- --host --shot-ui=goto:600/22/0/-0.45/26 --screenshot=/tmp/glade.png
 
 # --shot-ui runs UI steps before the screenshot, for example a creator tab, a catalog

@@ -68,7 +68,7 @@ func _kinds() -> void:
 	_check("no more bunnies or dragons", not PetBuilder.SPECIES.has("bunny") and not PetBuilder.SPECIES.has("dragon"))
 	_check("the new Animals pack pets are here", ["fox", "raccoon", "panda_cub", "penguin_chick"].all(
 			func(s): return PetBuilder.SPECIES.has(s)))
-	_check("every land has wild pets", ["town", "glade", "sky"].all(func(l): return not PetBuilder.wild_in(l).is_empty()))
+	_check("every land has wild pets", ["town", "glade", "sky", "jungle"].all(func(l): return not PetBuilder.wild_in(l).is_empty()))
 	_check("many wild kinds are for Stardust (%d of %d)" % [for_sale.size(), wild.size()],
 			for_sale.size() > wild.size() / 2 and for_sale.size() < wild.size())
 	var art := Art.has(PetBuilder.art_paths()[0])
@@ -153,7 +153,7 @@ func _admin() -> void:
 
 func _lands() -> void:
 	var wilds := _world.find_children("WildPets", "WildPets", true, false)
-	_check("every land has wild pets", wilds.size() == 3)
+	_check("every land has wild pets (%d)" % wilds.size(), wilds.size() == 4)
 	for wild: WildPets in wilds:
 		var kinds := PetBuilder.wild_in(wild.land)
 		var pets := wild.pets()

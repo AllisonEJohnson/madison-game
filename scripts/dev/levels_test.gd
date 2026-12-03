@@ -92,6 +92,9 @@ func _curve() -> void:
 	_check("level 2 pays %d Acorns" % Levels.reward_acorns(2), two.any(func(r): return r["kind"] == "acorns"))
 	var five := Levels.rewards(5)
 	_check("level 5 opens the Sky Garden", five.any(func(r): return r["kind"] == "area" and r["area"] == "sky"))
+	var eight := Levels.rewards(8)
+	_check("level 8 opens Canopy Cove and names its wild pets", eight.any(
+			func(r): return r["kind"] == "area" and r["area"] == "jungle") and eight.any(func(r): return r["kind"] == "pets"))
 	var gift_ok := not ShopCatalog.is_item("avatar:costume:1") or five.any(func(r): return r["kind"] == "gift")
 	_check("level 5 gives a gift (with the art)", gift_ok)
 	_check("coming up lists levels with more than Acorns", Levels.upcoming(1, 3).size() == 3
@@ -179,14 +182,17 @@ func _shop_and_portals() -> void:
 	_check("can't buy a level-locked sofa, even with Acorns", not GameState.buy(sofa) and not GameState.owns(sofa))
 	var glade: Portal = _world._area_portals["glade"]
 	var sky: Portal = _world._area_portals["sky"]
-	_check("the glade portal is locked at level 1", glade.locked and sky.locked)
+	var jungle: Portal = _world._area_portals["jungle"]
+	_check("the glade portal is locked at level 1", glade.locked and sky.locked and jungle.locked)
 	Progress.set_level(2)
 	_check("level 2 unlocks the sofa", not ShopCatalog.level_locked(sofa) and GameState.buy(sofa))
 	_check("level 2 opens the glade portal but not the Sky Garden", not glade.locked and sky.locked)
 	Progress.set_level(5)
-	_check("level 5 opens the Sky Garden portal", not sky.locked)
+	_check("level 5 opens the Sky Garden portal", not sky.locked and jungle.locked)
+	Progress.set_level(8)
+	_check("level 8 opens the Canopy Cove portal", not jungle.locked)
 	Progress.set_xp(0)
-	_check("going back to level 1 locks the portals again", glade.locked and sky.locked)
+	_check("going back to level 1 locks the portals again", glade.locked and sky.locked and jungle.locked)
 	_check("level 1 only can't enter the glade", not Progress.can_enter("glade") and Progress.can_enter("town"))
 
 

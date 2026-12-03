@@ -26,6 +26,10 @@ const GLADE_GROUND := {"base_color": Color("5cbf8e"), "light_color": Color("9fdf
 	"dark_color": Color("2f8f80"), "accent_color": Color("b9a6ff"),
 	"path_color": Color("f0dcc2"), "path_dark": Color("d8bfa8"),
 	"pebble_color": Color("fff4e4"), "edge_color": Color("8fc9a2")}
+const JUNGLE_GROUND := {"base_color": Color("358a42"), "light_color": Color("6cb24c"),
+	"dark_color": Color("24633a"), "accent_color": Color("9cbc46"),
+	"path_color": Color("c99a66"), "path_dark": Color("a27449"),
+	"pebble_color": Color("e8d0a8"), "edge_color": Color("6f8f45")}
 const GLADE_PAVING := {"stone_a": Color("ece0f6"), "stone_b": Color("d7c8ea"),
 	"rim_color": Color("b4a3d1"), "mortar_color": Color("a08fbd")}
 
