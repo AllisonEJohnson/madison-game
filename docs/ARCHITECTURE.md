@@ -225,7 +225,7 @@ castle door, where the glade's north path ends, and opens at level 5. Golden aco
 as often as elsewhere. A fence and an invisible wall around the edge keep players from falling off.
 
 **Canopy Cove** is the jungle, 1200 m east of the town (`World.JUNGLE_ORIGIN`), through a green portal
-east of the plaza that opens at level 8 (`JungleLand`). Its middle is Treetop Village: three giant trees
+south-east of the plaza (beside the shop, not behind it, so it shows from the plaza) that opens at level 8 (`JungleLand`). Its middle is Treetop Village: three giant trees
 (`GiantTree`) with tree houses on ring-shaped decks around their trunks, joined by rope bridges
 (`RopeBridge`). Nothing in the art packs is that big, and what players stand on needs colliders of
 exactly its shape, so the trunks, roots, decks and bridges are built in code as vertex-colored meshes

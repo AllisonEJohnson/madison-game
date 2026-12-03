@@ -53,7 +53,7 @@ decorating, tap your home to place the piece you picked (with the wastebasket on
 show a "turn your phone sideways" card instead).
 
 Walk into the glowing portal west of the plaza to visit **Starfall Glade** (it opens at level 2), and through
-its portal to come back. The green portal east of the plaza, behind the shop, leads to **Canopy Cove** (level 8). Tap the star on your player card to see your level and what's next.
+its portal to come back. The green portal south-east of the plaza, to the right of where you start, leads to **Canopy Cove** (level 8). Tap the star on your player card to see your level and what's next.
 
 **Admin tools** (for the game's makers): on a tablet or phone, open **Help** and tap **Admin tools** for
 every command below as buttons, with numbers picked by - and + instead of typing. With a keyboard, press
