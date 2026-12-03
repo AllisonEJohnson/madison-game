@@ -35,6 +35,7 @@ const SOURCE_ORDER := ["acorn", "star", "feed_pet", "play_pet", "adopt_pet", "de
 const AREAS := {
 	"glade": {"name": "Starfall Glade", "level": 2, "icon": "sparkles"},
 	"sky": {"name": "Sky Garden", "level": 5, "icon": "rainbow"},
+	"jungle": {"name": "Canopy Cove", "level": 8, "icon": "palm_tree"},
 }
 
 ## Things given for free on reaching a level, as shop keys. A gift that isn't

@@ -21,7 +21,9 @@ const GLADE_ORIGIN := Vector3(600, 0, 0)
 ## portal stands at the castle door, where the north path ends.
 const SKY_GARDEN := Vector3(40, 36, -2)
 const SKY_PORTAL := Vector3(0, 0, -36)
-const LAND_NAMES := {"town": "Hometown", "glade": "Starfall Glade"}
+## Canopy Cove, the jungle, sits further out past the glade.
+const JUNGLE_ORIGIN := Vector3(1200, 0, 0)
+const LAND_NAMES := {"town": "Hometown", "glade": "Starfall Glade", "jungle": "Canopy Cove"}
 ## Insides of homes are built out here, one spot per plot, far from both lands
 ## (and from each other) so no one sees across.
 const HOMES_ORIGIN := Vector3(-1500, 0, 0)
@@ -48,11 +50,12 @@ var _server_players := {} # host only: peer id -> sanitized public profile
 var _last_phrase := {} # host only: peer id -> time of last phrase
 var _last_avatar := {} # host only: peer id -> time of last avatar change
 var _save_timer := 0.0
-var _land := "town" # Where the local player is: "town" or "glade".
+var _land := "town" # Where the local player is: "town", "glade", "jungle" or "home".
 var _lands := {} # land -> its root node
 var _env: WorldEnvironment
 var _sun: DirectionalLight3D
 var _glade: FantasyLand
+var _jungle: JungleLand
 var _pickups: Array[AcornPickups] = []
 var _zone: InteractZone # the one the local player stands in
 ## Portals to places that open at a level: area (see Levels.AREAS) -> Portal.
@@ -112,6 +115,7 @@ func _ready() -> void:
 	_pets.add_wild("town", _lands["town"], Scenery.acorn_spots(ACORN_SPOTS), 2, 41)
 	_pets.add_wild("glade", _glade, _glade.acorn_spots(ACORN_SPOTS), 3, 42)
 	_pets.add_wild("sky", _sky, _sky.acorn_spots(16), 2, 43)
+	_pets.add_wild("jungle", _jungle, _jungle.acorn_spots(ACORN_SPOTS), 3, 44)
 	_build = BuildController.new()
 	add_child(_build)
 	_build.layout_edited.connect(_submit_house)
@@ -618,11 +622,13 @@ func _travel(player: Player, to: Portal) -> void:
 	player.set_camera_yaw(to.arrival_yaw())
 
 
-## Which land a spot is in: "town", "glade", or "home" (inside a home). They
-## are far enough apart that a simple split halfway between works.
+## Which land a spot is in: "town", "glade", "jungle", or "home" (inside a
+## home). They are far enough apart that a simple split halfway between works.
 static func land_at(pos: Vector3) -> String:
 	if pos.x < HOMES_ORIGIN.x / 2.0:
 		return "home"
+	if pos.x > (GLADE_ORIGIN.x + JUNGLE_ORIGIN.x) / 2.0:
+		return "jungle"
 	return "glade" if pos.x > GLADE_ORIGIN.x / 2.0 else "town"
 
 
@@ -759,6 +765,11 @@ func _build_environment() -> void:
 	add_child(glade)
 	_lands["glade"] = glade
 	_glade = glade
+	_jungle = JungleLand.new()
+	_jungle.position = JUNGLE_ORIGIN
+	_jungle.visible = false
+	add_child(_jungle)
+	_lands["jungle"] = _jungle
 	var shop := ShopStall.new()
 	shop.position = Scenery.SHOP_SPOT
 	shop.rotation.y = -PI / 2 # Faces the fountain.
@@ -778,7 +789,16 @@ func _build_environment() -> void:
 	sky_acorns.name = "Acorns"
 	sky_acorns.golden_chance = 0.4
 	_sky.add_child(sky_acorns)
-	_pickups.assign([town_acorns, glade_acorns, sky_acorns])
+	# Canopy Cove has acorns on the ground and up in the trees, where golden
+	# ones grow more often.
+	var jungle_acorns := AcornPickups.new().setup(_jungle.acorn_spots(ACORN_SPOTS), 44)
+	jungle_acorns.name = "Acorns"
+	_jungle.add_child(jungle_acorns)
+	var treetop_acorns := AcornPickups.new().setup(_jungle.treetop_spots(), 55)
+	treetop_acorns.name = "TreetopAcorns"
+	treetop_acorns.golden_chance = 0.35
+	_jungle.add_child(treetop_acorns)
+	_pickups.assign([town_acorns, glade_acorns, sky_acorns, jungle_acorns, treetop_acorns])
 	var to_sky := Portal.new().setup("Sky Garden", Color("ff9ad5"))
 	to_sky.position = SKY_PORTAL
 	glade.add_child(to_sky)
@@ -790,8 +810,15 @@ func _build_environment() -> void:
 	town.add_child(to_glade)
 	to_glade.entered.connect(_travel.bind(glade.portal))
 	glade.portal.entered.connect(_travel.bind(to_glade))
+	var to_jungle := Portal.new().setup("Canopy Cove", Color("6fe08a"))
+	to_jungle.position = Scenery.JUNGLE_PORTAL
+	to_jungle.rotation.y = -PI / 2 # Faces the plaza.
+	town.add_child(to_jungle)
+	to_jungle.entered.connect(_travel.bind(_jungle.portal))
+	_jungle.portal.entered.connect(_travel.bind(to_jungle))
 	_area_portals["glade"] = to_glade
 	_area_portals["sky"] = to_sky
+	_area_portals["jungle"] = to_jungle
 	for area in _area_portals:
 		_area_portals[area].knocked.connect(_on_locked_portal.bind(area))
 	_refresh_locks()

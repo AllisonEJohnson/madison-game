@@ -67,6 +67,10 @@ scripts/
   world/sky_garden.gd         The Sky Garden, a floating island above Starfall Glade that opens at level 5
   world/acorn_pickups.gd      Acorns to pick up around a land, the simplest way to earn
   world/star_chase.gd         Star Chase, the catch-the-falling-stars game in Starfall Glade
+  world/jungle_land.gd        Canopy Cove, the jungle land that opens at level 8
+  world/giant_tree.gd         A giant tree with roots to climb, a deck and a tree house (Canopy Cove)
+  world/rope_bridge.gd        A rope bridge between two tree house decks
+  world/waterfall.gdshader    Streaming water for Canopy Cove's waterfall
   world/interact_zone.gd      A spot that offers something to do ("Press E") when you stand in it
   world/shop_stall.gd         The town's shop stall
   util/safe_names.gd          Word lists for names, pet names and chat phrases
@@ -190,7 +194,7 @@ git clone https://github.com/AllisonEJohnson/madison-game-art.git itHappy
 The pack scenes refer to `res://itHappy/...`, so the folder name matters. Code asks `Art.instance()`
 for a model and falls back to its simple shape version when that returns null, so the game still runs
 without the art (for example in a fork). Every model the game uses is listed in an `art_paths()`
-function (avatar builder, furniture catalog, pet builder, scenery, fantasy land). The web build checks out the art
+function (avatar builder, furniture catalog, pet builder, scenery, fantasy land, jungle land). The web build checks out the art
 with the `ART_REPO_TOKEN` Actions secret, and `scripts/dev/prune_art.gd` deletes everything those lists
 don't need before export, which keeps the download small. It also drops the character animations the
 game doesn't play. A wrong path in a list fails that step.
@@ -215,6 +219,22 @@ The **Sky Garden** is a flower-covered island floating 36 m above the glade's ea
 (`World.SKY_GARDEN`), part of the glade's scene so it shows and hides with it. Its portal stands at the
 castle door, where the glade's north path ends, and opens at level 5. Golden acorns grow there four times
 as often as elsewhere. A fence and an invisible wall around the edge keep players from falling off.
+
+**Canopy Cove** is the jungle, 1200 m east of the town (`World.JUNGLE_ORIGIN`), through a green portal
+east of the plaza that opens at level 8 (`JungleLand`). Its middle is Treetop Village: three giant trees
+(`GiantTree`) with tree houses on ring-shaped decks around their trunks, joined by rope bridges
+(`RopeBridge`). Nothing in the art packs is that big, and what players stand on needs colliders of
+exactly its shape, so the trunks, roots, decks and bridges are built in code as vertex-colored meshes
+with trimesh and box colliders; the huts, leafy crowns and vines on top are pack models. Thick roots wind
+up the first tree like a spiral staircase with gaps: walk along one, jump up onto the next. Each step up
+is at most 0.95 m and each gap under 1.6 m, against a jump of about 1.18 m, and the player has a little
+coyote time and jump buffering (`Player.COYOTE_TIME`, `JUMP_BUFFER`) so hops forgive small hands. The
+third tree has more roots from its deck up to a lookout. Railings carry invisible walls taller than a
+jump, with gaps where the roots come in, the bridges leave and one spot per deck to jump down. Around
+the village: a lagoon under a waterfall with flamingos and a hippo, the ruins of a stone gate with a row
+of pillars to hop up, a bamboo grove, and jungle all round. Acorns grow on the ground and up in the
+trees, where golden ones are more common. `--jungle-test` checks the numbers and then plays every climb
+like a player (hold forward, jump, let go on landing).
 
 The Fantasy pack's own water shader reads the depth buffer, which browsers handle poorly, so the glade's
 pond (and the town fountain) use a small shader of their own, `world/water.gdshader`.
@@ -309,7 +329,7 @@ to a new place 40, and the first visit each day 25. Each source is one line in `
 `daily` cap; daily counts are saved with the date, cooldowns are not.
 
 **Rewards.** Every new level pays `20 + 5 × level` Acorns, and many also bring something
-(`Levels.rewards(level)`): a place (`Levels.AREAS`: Starfall Glade at 2, the Sky Garden at 5), new kinds of
+(`Levels.rewards(level)`): a place (`Levels.AREAS`: Starfall Glade at 2, the Sky Garden at 5, Canopy Cove at 8), new kinds of
 things in the shop, or a gift from the shop (`Levels.GIFTS`, such as the Bunny costume at 5). Rewards are
 given once: `rewarded_level` remembers the highest level paid, so going down a level (admin console) and
 back up pays nothing twice. Reaching several levels at once shows one card with everything.
@@ -400,13 +420,14 @@ price (`stardust`, left out for kinds that can only be found) and whether it's `
 name kinds by id (`"fox"`); saves from before used numbers, and the bunny and dragon (which had no models)
 became a koala and a pegasus, so no one lost a pet.
 
-**Having pets.** Cats, dogs and birds are everyone's from the start. The other 13 kinds live in the wild:
-3 in town, 6 in Starfall Glade and 4 in the Sky Garden, so the glade's and the garden's open at levels 2 and
-5 with their lands (the level-up card lists them). You have one pet of each kind; `PetCollection` keeps the
+**Having pets.** Cats, dogs and birds are everyone's from the start. The other 18 kinds live in the wild:
+3 in town, 6 in Starfall Glade, 4 in the Sky Garden and 5 in Canopy Cove, so the glade's, the garden's and
+the cove's open at levels 2, 5 and 8 with their lands (the level-up card lists them). You have one pet of each kind; `PetCollection` keeps the
 one with you in `profile["pet"]` and the rest in `profile["pets"]`, each with its own name, coat and needs,
 and `switch_to()` swaps them.
 
-**Wild pets.** `WildPets` keeps a few pets out in each land (2 in town, 3 in the glade, 2 in the garden) at
+**Wild pets.** `WildPets` keeps a few pets out in each land (2 in town, 3 in the glade, 2 in the garden,
+3 in the cove) at
 open spots, choosing kinds that live there; kinds you don't have turn up three times as often, rare ones a
 third as often. A pet wanders near its spot, stops to look at you when you come close, and wears a "New!"
 sparkle if you don't have its kind yet. Standing next to one offers "Say hi" (an `InteractZone`), which
@@ -416,10 +437,10 @@ somewhere else a little later; pets nobody is near also wander off now and then 
 Like acorns, wild pets exist only on the player's own device; a game server should check adoptions.
 
 **My pets** (`PetsPanel`, the paw button on the pet card) shows every kind with filters for each land:
-yours with Bring along, the rest with where they live (and the level their land opens at). 10 of the 13
-wild kinds can also be had at once for Stardust (25 in town, 40 to 50 in the glade, 60 in the garden), with
-the same second tap as other Stardust buys and, like other premium things, no level needed. The glimmer
-cub, the honey bear and the pegasus can only be found. The character creator's Pet tab lists the same
+yours with Bring along, the rest with where they live (and the level their land opens at). 14 of the 18
+wild kinds can also be had at once for Stardust (25 in town, 40 to 50 in the glade, 60 in the garden, 70
+to 80 in the cove), with the same second tap as other Stardust buys and, like other premium things, no
+level needed. The glimmer cub, the honey bear, the pegasus and the Sunspot hippo can only be found. The character creator's Pet tab lists the same
 kinds, so you can pick which pet comes along before you play.
 
 Admin console: `pets all` and `pets reset`. Test: `--host --pets-test`.

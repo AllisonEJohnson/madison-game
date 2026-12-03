@@ -14,7 +14,9 @@ extends Node
 ## the level card), "levelup:<level>" (shows that level's level-up card) and
 ## "camera:<x>/<y>/<z>/<look x>/<look y>/<look z>" (a free camera, for views from above); "nohud"
 ## hides the interface; "closeadmin" closes the admin console; "sky[:<yaw>[/<pitch>/<distance>]]" goes
-## up to the Sky Garden. "adminpanel" opens the admin tools from the Help card, and
+## up to the Sky Garden; "jungle[:<yaw>[/<pitch>/<distance>]]" goes to Canopy Cove through its portal and
+## "spot:<x>/<y>/<z>/<yaw>[/<pitch>/<distance>]" stands you anywhere, up in the trees too (Canopy Cove
+## starts at x 1200). "adminpanel" opens the admin tools from the Help card, and
 ## "adminpick:<tile>/<number>" picks a number on one of its tiles.
 ## For homes: "homes[:<homes|rooms>]" (opens the Homes window), "homepick:<shop key>" (shows a home
 ## or room up close), "visit:<home type>" (moves into a home you own and goes inside; "admin:unlock all"
@@ -132,6 +134,19 @@ func _ui_step(step: String) -> void:
 				scene.local_player.set_camera_yaw(deg_to_rad(float(v[0])))
 				if v.size() >= 3:
 					scene.local_player.set_camera_view(float(v[1]), float(v[2]))
+		"jungle":
+			scene._travel(scene.local_player, scene._jungle.portal)
+			if arg != "":
+				var v := arg.split("/")
+				scene.local_player.set_camera_yaw(deg_to_rad(float(v[0])))
+				if v.size() >= 3:
+					scene.local_player.set_camera_view(float(v[1]), float(v[2]))
+		"spot":
+			var v := Array(arg.split("/")).map(func(n): return float(n))
+			scene.local_player.teleport(Vector3(v[0], v[1], v[2]))
+			scene.local_player.set_camera_yaw(deg_to_rad(v[3]))
+			if v.size() >= 6:
+				scene.local_player.set_camera_view(v[4], v[5])
 		"closeadmin":
 			for console in scene.find_children("*", "AdminConsole", false, false):
 				if console._panel.visible:

@@ -8,6 +8,11 @@ signal pet_needs_changed(fullness: float, happiness: float)
 
 const SPEED := 5.0
 const JUMP_VELOCITY := 4.8
+## Forgiving jumps, for hopping between roots and pillars: a jump pressed a
+## moment before landing still happens when you land, and so does one
+## pressed just after stepping off an edge.
+const JUMP_BUFFER := 0.15
+const COYOTE_TIME := 0.12
 const MOUSE_SENSITIVITY := 0.006
 
 @export var sync_position := Vector3.ZERO
@@ -28,6 +33,8 @@ var _yaw := 0.0
 var _pitch := -0.35
 var _walk_time := 0.0
 var _air_time := 0.0
+var _jump_wait := 0.0 # Time left on a jump pressed in the air.
+var _ground_time := 0.0 # Time left to jump after leaving the ground.
 var _last_pos := Vector3.ZERO
 var _bubble: Label3D
 var _bubble_time := 0.0
@@ -159,15 +166,23 @@ func _physics_process(delta: float) -> void:
 
 func _move_locally(delta: float) -> void:
 	_pivot.rotation = Vector3(_pitch, _yaw, 0)
-	if not is_on_floor():
+	if is_on_floor():
+		_ground_time = COYOTE_TIME
+	else:
 		velocity.y -= _gravity * delta
+		_ground_time -= delta
+	_jump_wait -= delta
 	var dir := Vector3.ZERO
 	if input_enabled and not _typing():
 		# The touch joystick pushes softly or hard, so a small push walks.
 		var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back", 0.05)
 		dir = (Basis(Vector3.UP, _yaw) * Vector3(input.x, 0, input.y)).limit_length(1.0)
-		if Input.is_action_just_pressed("jump") and is_on_floor():
+		if Input.is_action_just_pressed("jump"):
+			_jump_wait = JUMP_BUFFER
+		if _jump_wait > 0.0 and _ground_time > 0.0:
 			velocity.y = JUMP_VELOCITY
+			_jump_wait = 0.0
+			_ground_time = 0.0
 	velocity.x = dir.x * SPEED
 	velocity.z = dir.z * SPEED
 	move_and_slide()

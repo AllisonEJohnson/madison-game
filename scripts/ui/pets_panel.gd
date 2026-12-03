@@ -20,6 +20,7 @@ const FILTERS := [
 	{"id": "town", "name": "Hometown", "icon": "house_with_garden"},
 	{"id": "glade", "name": "Starfall Glade", "icon": "sparkles"},
 	{"id": "sky", "name": "Sky Garden", "icon": "rainbow"},
+	{"id": "jungle", "name": "Canopy Cove", "icon": "palm_tree"},
 ]
 
 var _filter := "all"
@@ -185,7 +186,7 @@ func show_filter(id: String) -> void:
 		match id:
 			"mine":
 				show = PetCollection.owns(species)
-			"town", "glade", "sky":
+			"town", "glade", "sky", "jungle":
 				show = info.get("land", "") == id or (id == "town" and info.get("home", false))
 		if show:
 			items.append(card_item(species))

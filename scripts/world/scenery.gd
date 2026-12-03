@@ -44,6 +44,8 @@ const FANTASY_FLOWERS := ["vegetation/fabulous_plant_001", "vegetation/fabulous_
 	"vegetation/fabulous_plant_008", "vegetation/fabulous_plant_010"]
 ## Where the portal to Starfall Glade stands, west of the plaza.
 const GLADE_PORTAL := Vector3(-21, 0, 0)
+## Where the portal to Canopy Cove stands, east of the plaza behind the shop.
+const JUNGLE_PORTAL := Vector3(21, 0, 0)
 ## The shop stall on the east side of the plaza, facing the fountain.
 const SHOP_SPOT := Vector3(7.6, 0, 0)
 
@@ -68,8 +70,9 @@ static func build(ground: Node3D) -> void:
 	for z in [-15.5, 15.5]:
 		roads.append(Surfaces.strip(Vector3(106, 0, 3.5), Vector3(0, 0, z)))
 	roads.append(Surfaces.strip(Vector3(3.5, 0, 31), Vector3.ZERO))
-	# A short path west from the plaza to the portal.
+	# Short paths west and east from the plaza to the portals.
 	roads.append(Surfaces.strip(Vector3(absf(GLADE_PORTAL.x) - 6, 0, 3.5), Vector3((GLADE_PORTAL.x - 6) / 2, 0, 0)))
+	roads.append(Surfaces.strip(Vector3(JUNGLE_PORTAL.x - 6, 0, 3.5), Vector3((JUNGLE_PORTAL.x + 6) / 2, 0, 0)))
 	Surfaces.ground(grass, Surfaces.TOWN_GROUND, roads)
 	# Plaza with a fountain.
 	Surfaces.paving(MeshUtil.cylinder(ground, 9, 9, 0.04, Color("d6bf96"), Vector3(0, 0.02, 0)), 9, Surfaces.TOWN_PAVING)
@@ -154,7 +157,8 @@ static func _open_spot(rng: RandomNumberGenerator, plaza_gap: float) -> Vector3:
 		var in_plots := absf(p.x) < 53.0 and absf(p.z) > 11.0 and absf(p.z) < 42.0
 		var near_center := absf(p.x) < plaza_gap and absf(p.z) < plaza_gap
 		var on_road := absf(p.x) < 54.0 and absf(absf(p.z) - 15.5) < 3.0 or absf(p.x) < 2.5 and absf(p.z) < 16.0 \
-				or p.x < 0.0 and p.x > GLADE_PORTAL.x - 6.0 and absf(p.z) < 6.0
+				or p.x < 0.0 and p.x > GLADE_PORTAL.x - 6.0 and absf(p.z) < 6.0 \
+				or p.x > 0.0 and p.x < JUNGLE_PORTAL.x + 6.0 and absf(p.z) < 6.0
 		if not (in_plots or near_center or on_road):
 			return p
 	return Vector3.ZERO

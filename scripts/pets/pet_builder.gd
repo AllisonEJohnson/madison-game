@@ -116,6 +116,35 @@ const SPECIES := {
 		"sounds": ["Neigh!", "*flutter flutter*", "*sparkly whinny*"],
 		"coats": [["Cloud", "@Fantasy/prefabs/assets/animals/fantasy_animal_009", 0.28]],
 	},
+	# Canopy Cove: up in the trees, by the lagoon and around the ruins.
+	"monkey": {
+		"name": "Monkey", "land": "jungle", "stardust": 70, "shape": "cat", "colors": ["8a5a3a", "f0d8b8"],
+		"sounds": ["Ooh ooh, ah ah!", "*swings around*", "*cheeky grin*"],
+		"coats": [["Brown", "exotic_animals/monkey/monkey_02", 1.05],
+			["Blue", "exotic_animals/monkey/monkey_01", 1.05]],
+	},
+	"elephant_calf": {
+		"name": "Elephant calf", "land": "jungle", "stardust": 80, "shape": "dog", "colors": ["a0a4b0", "e8e0e0"],
+		"sounds": ["Toot toot!", "*trunk wave*", "*splash!*"],
+		"coats": [["Rosy", "savanna_animals/elephant_cub/elephant_cub_01", 0.42],
+			["Gray", "savanna_animals/elephant_cub/elephant_cub_02", 0.42]],
+	},
+	"gorilla": {
+		"name": "Little gorilla", "land": "jungle", "stardust": 80, "shape": "dog", "colors": ["3a3a44", "9a9aa6"],
+		"sounds": ["*pat pat pat*", "Hoo hoo!", "*big hug*"],
+		"coats": [["Silver", "exotic_animals/gorilla/gorilla_01", 0.33]],
+	},
+	"crocodile": {
+		"name": "Little croc", "land": "jungle", "stardust": 70, "shape": "dog", "colors": ["5a8a4a", "d8e0a0"],
+		"sounds": ["*snap snap*", "*happy tail swish*", "*sunbathes*"],
+		# The pack spells this folder with a Cyrillic "с".
+		"coats": [["Green", "exotic_animals/сrocodile/crocodile_01", 0.3]],
+	},
+	"sunspot_hippo": {
+		"name": "Sunspot hippo", "land": "jungle", "rare": true, "shape": "dog", "colors": ["f2d02a", "ff5fb0"],
+		"sounds": ["*sunny yawn*", "Hrrumph!", "*sparkly wiggle*"],
+		"coats": [["Sunspot", "@Fantasy/prefabs/assets/animals/fantasy_animal_001", 0.15]],
+	},
 }
 ## Where the Animals pack keeps its animals. Coats starting with "@" are a
 ## path from the art root instead (the Fantasy pack's creatures).

@@ -15,7 +15,7 @@ extends RefCounted
 ## profiles; a server should then check adoptions and Stardust buys.
 
 ## Names of the lands where wild pets live, as said in a sentence.
-const LANDS := {"town": "Hometown", "glade": "Starfall Glade", "sky": "the Sky Garden"}
+const LANDS := {"town": "Hometown", "glade": "Starfall Glade", "sky": "the Sky Garden", "jungle": "Canopy Cove"}
 ## The XP source for making friends with a wild pet (see Levels.SOURCES).
 const ADOPT_XP := "adopt_pet"
 
