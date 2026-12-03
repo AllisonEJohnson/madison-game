@@ -466,8 +466,8 @@ same spawn and RPC code runs solo. Online play in the browser would need `WebSoc
 The web export uses its own page, `web/shell.html` (export preset `html/custom_html_shell`), instead of
 Godot's: the sunny hills of town, with a dog walking a dirt path to its house as the progress bar. It's
 built from `web/loading/` by `build.py`, which puts the fonts (Latin-only cuts of Fredoka and Nunito, whose
-licenses are in `assets/ui/fonts`), the
-Fluent icons from `assets/ui/icons` and the scripts inside the page, so the export needs no extra files.
+licenses are in `assets/ui/fonts`), the Fluent icons from `assets/ui/icons` and the scripts inside the
+page, so the export needs no extra files.
 `build.py` also writes `build/loading-preview.html`, the same page with a pretend engine, for trying
 design changes in a browser (`?freeze=0.5` holds the bar, `?phase=starting`, `?phase=error` or
 `?phase=browser` shows those steps, `?secs=3` sets the pretend download's length).
